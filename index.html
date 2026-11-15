@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Animated Order Confirmation Button</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Animated Order<br>Confirmation button</h1>
+
+    <section class="demo-panel" aria-label="Order confirmation button demo">
+      <button class="cart-btn" id="cartButton" type="button" aria-live="polite" aria-label="Add to cart">
+        <span class="cart-icon" aria-hidden="true">
+          <svg class="cart-outline" viewBox="0 0 32 30" fill="none">
+            <path d="M2 3h4l3.2 17.1a2 2 0 0 0 2 1.6h14.1a2 2 0 0 0 1.9-1.4L30 9H8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12.5" cy="26" r="1.8" fill="currentColor"/>
+            <circle cx="24" cy="26" r="1.8" fill="currentColor"/>
+          </svg>
+          <svg class="success-icon" viewBox="0 0 28 28" fill="none">
+            <path d="m5 14 6 6L23 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="btn-text">Add to Cart</span>
+        <span class="btn-success-text">Added!</span>
+      </button>
+    </section>
+
+    <section class="code-panel" aria-label="CSS code from the video">
+      <pre><code><span class="selector">.cart-btn.is-adding</span> {
+  pointer-events: none;
+}
+<span class="selector">.cart-btn.is-adding .cart-item</span> {
+  animation: dropItem 0.6s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+<span class="selector">.cart-btn.is-adding .cart-icon</span> {
+  animation: catchBump 0.3s ease-out 0.45s forwards;
+}
+<span class="selector">.cart-btn.is-added</span> {
+  background-color: var(--cart-success);
+  pointer-events: none;
+}
+<span class="selector">.cart-btn.is-added .btn-text</span> {
+  opacity: 0;
+  transform: translateY(-20px); <span class="comment">/* Slide text up and out */</span>
+}
+<span class="selector">.cart-btn.is-added .btn-success-text</span> {
+  opacity: 1;
+  transform: translateY(0); <span class="comment">/* Slide success text in */</span>
+}</code></pre>
+    </section>
+
+    <p class="hint">Click the button to see the order confirmation animation.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
